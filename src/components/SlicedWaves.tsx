@@ -1,8 +1,72 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type HTMLAttributes } from 'react';
 
 import './SlicedWaves.css';
+
+export interface SlicedWavesProps extends HTMLAttributes<HTMLDivElement> {
+  color1?: string;
+  color2?: string;
+  color3?: string;
+  ribbons?: number;
+  spacing?: number;
+  barWidth?: number;
+  ribbonHeight?: number;
+  spread?: number;
+  amplitude?: number;
+  frequency?: number;
+  speed?: number;
+  perspective?: number;
+  curve?: number;
+  blur?: number;
+  glow?: number;
+  brightness?: number;
+  position?: number;
+  rotation?: number;
+  slices?: number;
+  grain?: number;
+  mouseInteraction?: boolean;
+  intro?: boolean;
+  fade?: number;
+  opacity?: number;
+  lightMode?: boolean;
+  paused?: boolean;
+  dpr?: number;
+}
+
+type Settings = {
+  color1: string;
+  color2: string;
+  color3: string;
+  ribbons: number;
+  spacing: number;
+  barWidth: number;
+  ribbonHeight: number;
+  spread: number;
+  amplitude: number;
+  frequency: number;
+  speed: number;
+  perspective: number;
+  curve: number;
+  blur: number;
+  glow: number;
+  brightness: number;
+  position: number;
+  rotation: number;
+  slices: number;
+  grain: number;
+  mouseInteraction: boolean;
+  intro: boolean;
+  fade: number;
+  opacity: number;
+  lightMode: boolean;
+  paused: boolean;
+  dpr?: number;
+};
+
+type Bar = { i: number; x: number; Z: number; sx: number; scale: number };
+
+type View = { bars: Bar[]; halfBar: number; centerScale: number };
 
 const BAR_VERTEX = `#version 300 es
 in vec2 aCorner;
@@ -136,21 +200,21 @@ const DISTANCE = 2.6;
 const INTRO_SECONDS = 1.5;
 const MAX_RENDER_DIM = 2560;
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const hash = n => {
+const hash = (n: number) => {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
 };
 
-const noise = x => {
+const noise = (x: number) => {
   const i = Math.floor(x);
   const f = x - i;
   const u = f * f * (3 - 2 * f);
   return hash(i) * (1 - u) + hash(i + 1) * u;
 };
 
-const compile = (gl, type, source) => {
+const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
@@ -160,7 +224,7 @@ const compile = (gl, type, source) => {
   return null;
 };
 
-const link = (gl, vertexSource, fragmentSource, attributes) => {
+const link = (gl: WebGL2RenderingContext, vertexSource: string, fragmentSource: string, attributes: string[]) => {
   const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
@@ -176,8 +240,8 @@ const link = (gl, vertexSource, fragmentSource, attributes) => {
   return null;
 };
 
-const locate = (gl, program, names) => {
-  const result = {};
+const locate = (gl: WebGL2RenderingContext, program: WebGLProgram, names: string[]) => {
+  const result: Record<string, WebGLUniformLocation | null> = {};
   for (const name of names) result[name] = gl.getUniformLocation(program, name);
   return result;
 };
@@ -212,11 +276,11 @@ const SlicedWaves = ({
   dpr,
   className = '',
   ...rest
-}) => {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
-  const settings = {
+}: SlicedWavesProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
+  const settings: Settings = {
     color1: String(color1),
     color2: String(color2),
     color3: String(color3),
@@ -312,7 +376,7 @@ const SlicedWaves = ({
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const colorCache = new Map();
+    const colorCache = new Map<string, number[]>();
     let instances = new Float32Array(0);
     const pointer = { x: 0, y: 0, inside: false };
     const state = {
@@ -332,8 +396,9 @@ const SlicedWaves = ({
     let visible = true;
     let alive = true;
 
-    const toLinear = value => {
-      if (colorCache.has(value)) return colorCache.get(value);
+    const toLinear = (value: string): number[] => {
+      const cached = colorCache.get(value);
+      if (cached) return cached;
       let rgb = [1, 1, 1];
       if (probe && value) {
         probe.clearRect(0, 0, 1, 1);
@@ -347,7 +412,7 @@ const SlicedWaves = ({
       return rgb;
     };
 
-    const writePalette = (palette, x, offset) => {
+    const writePalette = (palette: number[][], x: number, offset: number) => {
       const n = palette.length;
       const f = ((x % n) + n) % n;
       const i = Math.floor(f);
@@ -373,7 +438,7 @@ const SlicedWaves = ({
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     };
 
-    const layout = s => {
+    const layout = (s: Settings): View => {
       const { width: w, height: h } = state;
       const F = h * FOCAL;
       const centerScale = F / DISTANCE;
@@ -386,7 +451,7 @@ const SlicedWaves = ({
       const angle = (s.rotation * Math.PI) / 180;
       const span = Math.abs(Math.cos(angle)) * w * 0.5 + Math.abs(Math.sin(angle)) * h * 0.5;
       const reach = Math.ceil(((Math.max(w, h) / F) * DISTANCE * 2.4) / pitch);
-      const bars = [];
+      const bars: Bar[] = [];
       for (let i = -reach; i <= reach; i++) {
         const x = i * pitch;
         const local = bend * Math.sin(x * 0.9 + 0.8);
@@ -401,7 +466,7 @@ const SlicedWaves = ({
       return { bars, halfBar, centerScale };
     };
 
-    const build = (s, view) => {
+    const build = (s: Settings, view: View) => {
       const { width: w, height: h } = state;
       const { bars, halfBar, centerScale } = view;
       const palette = [s.color1, s.color2, s.color3].map(toLinear);
@@ -451,7 +516,7 @@ const SlicedWaves = ({
       return { count, halfBar, base };
     };
 
-    const render = (s, view = layout(s)) => {
+    const render = (s: Settings, view: View = layout(s)) => {
       ensureTarget();
       const { count, halfBar, base } = build(s, view);
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
@@ -496,15 +561,15 @@ const SlicedWaves = ({
       gl.bindVertexArray(null);
     };
 
-    const focusTarget = (view, x) => {
-      let best = null;
+    const focusTarget = (view: View, x: number) => {
+      let best: Bar | null = null;
       for (const b of view.bars) {
         if (!best || Math.abs(b.sx - x) < Math.abs(best.sx - x)) best = b;
       }
       return best ? best.Z : DISTANCE;
     };
 
-    const frame = now => {
+    const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
@@ -558,7 +623,7 @@ const SlicedWaves = ({
       wake();
     };
 
-    const onPointerMove = event => {
+    const onPointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
