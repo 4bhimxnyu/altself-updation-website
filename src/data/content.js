@@ -1,0 +1,321 @@
+// Everything the site shows lives in this file.
+// To post an update: add an entry at the top of `updates` and change `lastUpdated`.
+
+export const lastUpdated = '7 December 2026';
+
+export const links = {
+  repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
+  figma: 'https://www.figma.com/design/ueaRLJon5LQXiV3BboFAG5/alt-self',
+};
+
+export const figures = [
+  { value: '4 of 5', label: 'stages built' },
+  { value: '4 of 4', label: 'connectors working' },
+  { value: '126', label: 'pull requests merged' },
+  { value: '~5,000', label: 'automated test cases' },
+  { value: '948', label: 'written manual tests' },
+];
+
+// kind: app | backend | design | testing
+export const updates = [
+  {
+    date: '7 Dec',
+    kind: 'backend',
+    title: 'A second brain for voice is being implemented',
+    body: 'Voice and chat share one brain today, so a spoken question waits behind the same work as a typed one. A separate fast brain for voice removes that delay.',
+    state: 'In progress',
+  },
+  {
+    date: '7 Dec',
+    kind: 'testing',
+    title: 'Testing is running on a real phone',
+    body: 'Every test is checked twice: on the screen, and in the server’s own record of what it did. Mail, calendar and Notion actions have been approved, run and verified on real accounts.',
+    state: 'In progress',
+  },
+  {
+    date: '4 Dec',
+    kind: 'app',
+    title: 'New landing page, loading screen and sign-in',
+    body: 'The app opens on a loading screen, the mark and name rise out of the way, and the number and code screens are redrawn. Dark and light.',
+    state: 'In the app',
+  },
+  {
+    date: '4 Dec',
+    kind: 'app',
+    title: 'Profile page with Change PIN and a slimmer theme switch',
+    body: 'Account details, devices and the PIN sit in one place. Each row in “What AltSelf believes” now says what it is about.',
+    state: 'In the app',
+  },
+  {
+    date: '4 Dec',
+    kind: 'backend',
+    title: 'A 4-digit PIN is ready on the server',
+    body: 'The server accepts a shorter PIN. Its screens follow from design.',
+    state: 'Server ready',
+  },
+  {
+    date: '3 Dec',
+    kind: 'app',
+    title: 'A minimal Chats tab',
+    body: 'All and Unread, swipe to archive, hold for a look inside, and a plus for a new chat. Pull up past the newest message to check for anything new.',
+    state: 'In the app',
+  },
+  {
+    date: '3 Dec',
+    kind: 'backend',
+    title: 'Safer PIN rules',
+    body: 'Five wrong PINs lock for 5 minutes, not 15, and a PIN can be changed only from a trusted phone.',
+    state: 'In the app',
+  },
+  {
+    date: '1 Dec',
+    kind: 'app',
+    title: 'Nothing typed offline is lost',
+    body: 'A message typed with no connection keeps its place and is sent once when the network returns.',
+    state: 'In the app',
+  },
+  {
+    date: '29 Nov',
+    kind: 'backend',
+    title: 'A month of one person’s life, replayed through the brain',
+    body: 'The proof run plays a simulated month through the new agent with every switch on and checks the result against known right answers. 17 of its 18 checks passed; the last was never reached.',
+    state: 'Built',
+  },
+  {
+    date: '29 Nov',
+    kind: 'app',
+    title: 'A calmer chat screen',
+    body: 'A text field with a plus menu, a status bubble while AltSelf works, and a field that follows the keyboard.',
+    state: 'In the app',
+  },
+  {
+    date: '28 Nov',
+    kind: 'backend',
+    title: 'The next brain: an agent that uses tools, with long-term memory',
+    body: 'The chat becomes an agent that can read mail and files and act in one step, under the same approval rule. It lives on the agent-stack branch and is moving into testing.',
+    state: 'Built',
+  },
+  {
+    date: '28 Nov',
+    kind: 'testing',
+    title: 'Fixes that came out of testing',
+    body: 'A denied approval now closes its request. A new event with no time is asked about, not drafted at a time nobody chose. Layouts hold at the phone’s largest font size.',
+    state: 'Fixed',
+  },
+  {
+    date: '27 Nov',
+    kind: 'app',
+    title: 'New voice screen, a first-time tour and swipe between tabs',
+    body: 'Words appear as they are heard, a tour introduces the app with a Skip button, and the app got a speed pass that cut its bundle by 47%.',
+    state: 'In the app',
+  },
+  {
+    date: '26 Nov',
+    kind: 'backend',
+    title: 'Better recall',
+    body: 'Beliefs are linked to the people they are about, and search works by meaning, so AltSelf finds the right thing to remember.',
+    state: 'In the app',
+  },
+];
+
+export const stages = [
+  { name: 'Reads, notices, drafts', built: true },
+  { name: 'Acts after approval, then checks', built: true },
+  { name: 'Learns and earns trust', built: true },
+  { name: 'Chats with people, pictures, invites', built: true },
+  { name: 'Web and launch', built: false },
+];
+
+export const capabilities = [
+  ['A phone app with Home, Chats and Profile', 'Built, on a real phone'],
+  ['Reads Gmail, Calendar, Slack and Notion', 'Working'],
+  ['A model of you that you can see and correct', 'Built'],
+  ['Open loops: what is still waiting', 'Built'],
+  ['Acts only after approval, exactly once, then checks', 'Built and tested'],
+  ['Voice in English, Hindi, Hinglish and four more languages', 'Built; second brain being added'],
+  ['Learns from results and earns narrow permissions', 'Built, in testing'],
+  ['Chats between people, invites, blocking, reporting', 'Built, in testing'],
+  ['Pictures made on request', 'Built, in testing'],
+  ['Encryption per person, export and deletion with a receipt', 'Built'],
+];
+
+export const architecture = {
+  entry: [
+    {
+      id: 'phone',
+      name: 'Phone app',
+      on: 'Expo (React Native), Android first',
+      does: 'Home, Chats and Profile. It signs the person in, then reads and writes everything through the Brain API.',
+    },
+    {
+      id: 'voice',
+      name: 'Voice worker',
+      on: 'LiveKit and ElevenLabs',
+      does: 'Hears the person, knows when they have finished, and speaks the brain’s reply. It holds no prompts and no model keys.',
+    },
+  ],
+  brain: [
+    {
+      id: 'api',
+      name: 'Brain API',
+      on: 'Node, hosted on Railway',
+      does: 'Checks the person’s token, serves the screens, takes messages and corrections, runs the approval flow and streams replies.',
+    },
+    {
+      id: 'worker',
+      name: 'Brain worker',
+      on: 'The same code, in worker mode',
+      does: 'Background jobs: reading the connected accounts, timers, running and verifying actions, summaries, push and deletion.',
+    },
+    {
+      id: 'gateway',
+      name: 'Model gateway',
+      on: 'Inside the API and the worker',
+      does: 'The only code that calls a model. It checks every output, removes secrets and keeps cost within daily budgets.',
+    },
+  ],
+  services: [
+    {
+      id: 'db',
+      name: 'Database',
+      on: 'Supabase Postgres',
+      does: 'All state, search and the job queue, with each person’s content encrypted.',
+    },
+    {
+      id: 'keys',
+      name: 'Keys',
+      on: 'Google Cloud KMS',
+      does: 'One encryption key per person.',
+    },
+    {
+      id: 'hub',
+      name: 'Connector hub',
+      on: 'Composio',
+      does: 'Holds every connector token and makes the calls to Gmail, Calendar, Slack and Notion. AltSelf stores only account ids.',
+    },
+    {
+      id: 'models',
+      name: 'Models',
+      on: 'Anthropic for text, Gemini for pictures',
+      does: 'Models suggest. Plain code decides what is sent, deleted or approved.',
+    },
+    {
+      id: 'push',
+      name: 'Push',
+      on: 'Firebase',
+      does: 'Notifications that carry only an id and a count. The app fetches the content itself.',
+    },
+  ],
+};
+
+export const protection = [
+  ['One key per person', 'Each person has their own encryption key.'],
+  ['Sealed content', 'Messages, drafts and what AltSelf learns are encrypted.'],
+  ['Walls between people', 'The database blocks any read across two people.'],
+  ['Export and delete', 'Take everything out, or delete it and get a receipt.'],
+];
+
+export const connectors = [
+  ['Gmail', 'New mail, about every two minutes', 'Reply in a thread, follow-up, answer an invite'],
+  ['Google Calendar', 'Every change, as it happens', 'Create an event, move it, change attendees'],
+  ['Slack', 'Mentions', 'Post a message'],
+  ['Notion', 'Pages, by last edit', 'Add to a page, update a property'],
+];
+
+export const screens = [
+  { src: '/screens/d1.png', name: 'Landing page', mode: 'Dark' },
+  { src: '/screens/l1.png', name: 'Landing page', mode: 'Light' },
+  { src: '/screens/d2.png', name: 'Sign-in choices', mode: 'Dark' },
+  { src: '/screens/l2.png', name: 'Sign-in choices', mode: 'Light' },
+  { src: '/screens/d3.png', name: 'Phone number', mode: 'Dark' },
+  { src: '/screens/l3.png', name: 'Phone number', mode: 'Light' },
+  { src: '/screens/d4.png', name: 'Home', mode: 'Dark' },
+  { src: '/screens/l4.png', name: 'Home', mode: 'Light' },
+];
+
+// step: 1 drawn in Figma, 2 approved, 3 built in the app, 4 measured on a phone
+export const figmaUpdates = [
+  { name: 'Sign in, number and code', note: 'Dark and white, with and without the keyboard', step: 4 },
+  { name: 'Opening animation', note: 'The mark and name rise with an eased motion', step: 4 },
+  { name: 'Loading screen', note: 'One circle at a time, on every start', step: 3 },
+  { name: 'Profile with account details and Change PIN', note: 'Being refined in the app', step: 3 },
+  { name: 'The mark breathing while the landing page waits', note: 'Prototype ready, awaiting approval', step: 1 },
+  { name: '4-digit PIN screens', note: 'Four boxes; the server is ready', step: 1 },
+  { name: 'Personal information screen', note: 'What AltSelf may use as memory', step: 1 },
+];
+
+export const figmaSteps = ['Drawn in Figma', 'Approved', 'Built in the app', 'Measured on a phone'];
+export const figmaStepsShort = ['Drawn', 'Approved', 'Built', 'Measured'];
+
+export const next = [
+  ['Finish the current round of testing', 'Including the remaining mail tests and voice.'],
+  ['Carry testing through the rest of the app', 'Learning, standing permissions, chats between people, pictures.'],
+  ['iPhone build', 'With its lock-screen and widget features.'],
+  ['Hosted deployment', 'So testers outside the team can use the app.'],
+  ['Web and launch', 'The fifth stage.'],
+];
+
+export const fromYou = [
+  ['Terms and Privacy Policy text', 'The sign-in page already carries the line; the two pages behind it are waiting for their words.'],
+  ['Company accounts for the hosted deployment', 'The cloud key service, the database project, hosting, and keys for the model and voice services.'],
+  ['The name on the opening screens', 'The new sign-in carries the short name “Alt”. The rest of the app follows once the name is confirmed.'],
+];
+
+// Architecture page: how one request moves through the system.
+export const requestFlow = [
+  ['The phone calls the Brain API', 'Every call carries the person’s sign-in token.'],
+  ['The API checks who is asking', 'It opens a piece of work scoped to that one person, does it, and saves it.'],
+  ['A signal goes out, with no content', 'It names what changed and nothing else.'],
+  ['The phone fetches the change', 'So content only ever travels through the API.'],
+];
+
+// Backend page: the loop the brain runs, in order.
+export const brainLoop = [
+  ['Ingest', 'A connector says something changed. A job reads it, removes duplicates and stores what is useful as encrypted evidence.'],
+  ['Learn', 'A model proposes what to believe about the person. Code decides which proposals are kept. Someone else’s email can never create a belief or a permission.'],
+  ['Track', 'Instructions, routines and reminders become open loops, each with a trigger. A heartbeat checks them every few minutes.'],
+  ['Decide', 'For anything that matters the brain first writes what success looks like. A model proposes options, which always include waiting, asking and doing nothing.'],
+  ['Bind', 'Code, not the model, fills in every exact account, thread, event and recipient. An unknown one stops the step.'],
+  ['Gate and approve', 'The policy gate allows, drafts only, denies or asks for approval. Every outside action needs a one-time approval of its exact content.'],
+  ['Run once', 'The worker runs the action exactly once. If the result is unclear, it checks the provider before any retry.'],
+  ['Verify', 'A verifier reads the real account. Nothing is shown as done before that. A failed step can be replanned or undone.'],
+  ['Learn from the result', 'A settled outcome can become a learned way of working, or a narrow permission the person confirms.'],
+];
+
+export const rules = [
+  ['Models suggest; plain code decides', 'A model never sends, deletes or approves anything by itself.'],
+  ['Nothing leaves without approval', 'A one-time approval of the exact content, unless the person has granted a narrow standing permission.'],
+  ['Nothing is done until it is verified', 'Every result is checked against the real account before it is shown.'],
+];
+
+export const agentStack = [
+  ['An agent that uses tools', 'The chat can read mail and files and act on a request in one step, under the same approval rule.'],
+  ['Long-term memory', 'AltSelf recalls what matters across conversations, and the person can see and manage it.'],
+  ['AltSelf writes first', 'It can open a conversation when something needs attention, within daily limits and quiet hours.'],
+  ['Spaces', 'Separate places for separate parts of life, such as work or study.'],
+  ['Long jobs, documents and mini-apps', 'Work that takes longer than one reply, finished documents, and small apps inside a chat.'],
+  ['Routines, goals and loose ends', 'Recurring work, weekly check-ins on a goal, and reminders of what was left unfinished.'],
+];
+
+// Progress page.
+export const proven = [
+  ['Mail', 'A reply written in the chat, approved on the phone, sent, and confirmed by reading Gmail back.'],
+  ['Calendar', 'Events created and moved after approval, each one verified in the calendar.'],
+  ['Notion', 'An edit made after approval and checked on the page.'],
+  ['Undo and Deny', 'An approved action undone, and a draft denied from the review screen.'],
+  ['Offline', 'A message typed in airplane mode was held, then sent exactly once when the network came back.'],
+  ['Sign-in', 'The new opening was recorded on the phone and measured frame by frame against the design.'],
+];
+
+export const testSets = [
+  ['Acting after approval, and checking the result', '271'],
+  ['Learning and earning trust', '331'],
+  ['Chats between people, pictures and invites', '346'],
+];
+
+export const pages = [
+  { to: '/progress', name: 'Progress', line: 'Five stages, what the app does today, and what testing has proven.' },
+  { to: '/architecture', name: 'Architecture', line: 'The parts of the system and how a request moves through them.' },
+  { to: '/backend', name: 'Backend', line: 'How the brain decides, asks for approval, acts once and checks.' },
+  { to: '/design', name: 'Design', line: 'New screens and how far each Figma update has moved.' },
+];
