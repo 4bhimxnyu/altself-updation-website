@@ -20,6 +20,13 @@ export const figures = [
 export const updates = [
   {
     date: '7 Dec',
+    kind: 'backend',
+    title: 'The next brain now carries the newest app work',
+    body: 'The new sign-in, the launch screen, the Profile page and the PIN rule now sit on the agent-stack branch beside the next brain. One fix came with it: if the app cannot reach its server at launch, it shows Try again and no longer stays on the launch animation. A check on a phone follows.',
+    state: 'Merged',
+  },
+  {
+    date: '7 Dec',
     kind: 'app',
     title: 'Personal information and your own photo on Profile',
     body: 'You can add your name, details about yourself and your own photo. For now they are kept on the phone; saving them to the account comes next.',
