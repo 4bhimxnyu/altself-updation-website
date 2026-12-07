@@ -20,6 +20,13 @@ export const figures = [
 export const updates = [
   {
     date: '7 Dec',
+    kind: 'app',
+    title: 'Personal information and your own photo on Profile',
+    body: 'You can add your name, details about yourself and your own photo. For now they are kept on the phone; saving them to the account comes next.',
+    state: 'Merged',
+  },
+  {
+    date: '7 Dec',
     kind: 'backend',
     title: 'A second brain for voice is being implemented',
     body: 'Voice and chat share one brain today, so a spoken question waits behind the same work as a typed one. A separate fast brain for voice removes that delay.',
