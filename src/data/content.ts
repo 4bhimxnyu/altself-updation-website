@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '7 December 2026';
+export const lastUpdated = '8 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,27 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '8 Dec',
+    kind: 'testing',
+    title: 'Two fixes from testing on a real phone',
+    body: 'On the next brain, a chat that had stopped answering works again, and a routine can now be set up from any chat. Both are being retested on the phone.',
+    state: 'Fixed',
+  },
+  {
+    date: '8 Dec',
+    kind: 'app',
+    title: 'The app becomes Alt, and you chat with altbot',
+    body: 'The app is called Alt everywhere, and the assistant that answers in a chat is called altbot. The name under the app icon changes with the next build.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
+    kind: 'app',
+    title: 'A living mark on Home',
+    body: 'Home has a new mark, altbot, that listens, works and answers as you speak or type. Some of its work panels show sample content for now.',
+    state: 'Merged',
+  },
   {
     date: '7 Dec',
     kind: 'backend',
