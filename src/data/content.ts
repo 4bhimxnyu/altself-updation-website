@@ -21,6 +21,13 @@ export const updates = [
   {
     date: '8 Dec',
     kind: 'app',
+    title: 'Alt’s mark on the start-up screen',
+    body: 'When the app opens it shows Alt’s mark on the app’s own light or dark background, in place of a blank grey page. It arrives with the next build.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
+    kind: 'app',
     title: 'One Send button that becomes Stop',
     body: 'The chat has one clear Send button that turns into Stop while Alt is answering, and the altbot chat shows Alt’s own mark beside its name.',
     state: 'Merged',
