@@ -20,6 +20,34 @@ export const figures = [
 export const updates = [
   {
     date: '8 Dec',
+    kind: 'app',
+    title: 'One Send button that becomes Stop',
+    body: 'The chat has one clear Send button that turns into Stop while Alt is answering, and the altbot chat shows Alt’s own mark beside its name.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
+    kind: 'app',
+    title: 'A card in the chat for every request',
+    body: 'Every Gmail, Google Calendar, Slack and Notion action Alt proposes appears in the chat as its own card. It can be approved or edited in place, and it shows when it is working, stopped or done.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
+    kind: 'backend',
+    title: 'Approval cards show more of what will change',
+    body: 'A card marks which guests are being added, shows a Notion value before and after, and can open the real Calendar event or Notion page.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
+    kind: 'app',
+    title: 'Birthday, pronouns, gender and where you live',
+    body: 'On Personal information you can set your birthday with scroll wheels, choose pronouns and gender from a list, and set where you live with a map.',
+    state: 'Merged',
+  },
+  {
+    date: '8 Dec',
     kind: 'testing',
     title: 'Two fixes from testing on a real phone',
     body: 'On the next brain, a chat that had stopped answering works again, and a routine can now be set up from any chat. Both are being retested on the phone.',
