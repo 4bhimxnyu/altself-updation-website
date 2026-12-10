@@ -22,6 +22,11 @@ function Group({ group, className }: { group: ReportGroup; className: string }) 
     <div className={`${className}${isQuiet(group) ? ' quiet' : ''}`}>
       <h3>
         <Inline text={group.name} />
+        {group.note ? (
+          <span className="day-note">
+            <Inline text={group.note} />
+          </span>
+        ) : null}
       </h3>
       <ul>
         {group.items.map((item) => (

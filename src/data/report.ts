@@ -17,6 +17,8 @@ import { join } from 'node:path';
 
 export interface ReportGroup {
   name: string;
+  /** Words in brackets after the name, such as "drafts, not yet approved". Empty when there are none. */
+  note: string;
   items: string[];
 }
 
@@ -49,10 +51,15 @@ export function parseReport(text: string): ReportDay[] {
     }
     const current = days[days.length - 1];
     if (!current) continue; // The file's introduction, before the first day.
-    const head = line.match(/^\*\*(.+?)\*\*/);
+    const head = line.match(/^\*\*(.+?)\*\*\s*(.*)$/);
     if (head) {
-      // "Merged into `main`" reads as "Merged"; a note after the name, such as a branch, is dropped.
-      group = { name: head[1].startsWith('Merged') ? 'Merged' : head[1], items: [] };
+      // "Merged into `main`" reads as "Merged". A note that names a branch is dropped.
+      const note = head[2].replace(/^\((.*)\)$/, '$1');
+      group = {
+        name: head[1].startsWith('Merged') ? 'Merged' : head[1],
+        note: /\bbranch\b/i.test(note) ? '' : note,
+        items: [],
+      };
       current.groups.push(group);
       continue;
     }
