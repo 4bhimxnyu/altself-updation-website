@@ -1,13 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The daily report is a copy of `report.md` from the AltSelf repository.
-// To update the page: replace `src/data/report.md` with the newest copy and deploy.
-// The client sees the two names and what was merged, but no branch names: take them out of the copy.
+// The Daily page shows `report.md` from the AltSelf repository.
+//
+// With REPORT_GITHUB_TOKEN set (a read-only token for that one repository), the page reads the
+// newest file from GitHub and checks again every few minutes, so a change to the report shows
+// up on the site with no deploy. Without the token, or when GitHub cannot be reached, it shows
+// the copy kept here in `src/data/report.md`.
+//
+// The client sees the two names and what was merged, but no branch names. A fetched report that
+// still names a branch is not shown; the copy is used until the report is corrected.
 
 export interface ReportGroup {
   name: string;
-  note: string;
   items: string[];
 }
 
@@ -16,12 +21,19 @@ export interface ReportDay {
   groups: ReportGroup[];
 }
 
+const SOURCE = 'https://api.github.com/repos/reckless-sherixx/AltSelf/contents/report.md?ref=main';
+
+/** How often, in seconds, the site asks GitHub for a newer report. */
+export const REPORT_REFRESH_SECONDS = 300;
+
+/** A name in code type with a hyphen or slash in it, which is how branch names are written. */
+const BRANCH_NAME = /`[\w.]+(?:[-/][\w.]+)+`/;
+
 /** Reads the report: one `## <date>` section per day, bold lines as group names, bullets under them. */
-export function readReport(): ReportDay[] {
-  const text = readFileSync(join(process.cwd(), 'src/data/report.md'), 'utf8').replace(/\r\n/g, '\n');
+export function parseReport(text: string): ReportDay[] {
   const days: ReportDay[] = [];
   let group: ReportGroup | null = null;
-  for (const raw of text.split('\n')) {
+  for (const raw of text.replace(/\r\n/g, '\n').split('\n')) {
     const line = raw.trim();
     const day = line.match(/^## (.+)$/);
     if (day) {
@@ -31,9 +43,10 @@ export function readReport(): ReportDay[] {
     }
     const current = days[days.length - 1];
     if (!current) continue; // The file's introduction, before the first day.
-    const head = line.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+    const head = line.match(/^\*\*(.+?)\*\*/);
     if (head) {
-      group = { name: head[1], note: head[2].replace(/^\((.*)\)$/, '$1'), items: [] };
+      // "Merged into `main`" reads as "Merged"; a note after the name, such as a branch, is dropped.
+      group = { name: head[1].startsWith('Merged') ? 'Merged' : head[1], items: [] };
       current.groups.push(group);
       continue;
     }
@@ -41,4 +54,44 @@ export function readReport(): ReportDay[] {
     if (item && group) group.items.push(item[1]);
   }
   return days;
+}
+
+function bundledReport(): ReportDay[] {
+  return parseReport(readFileSync(join(process.cwd(), 'src/data/report.md'), 'utf8'));
+}
+
+async function fetchedReport(token: string): Promise<ReportDay[] | null> {
+  try {
+    const response = await fetch(SOURCE, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github.raw+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      next: { revalidate: REPORT_REFRESH_SECONDS },
+    });
+    if (!response.ok) {
+      console.warn(`Daily report: GitHub answered ${response.status}; showing the kept copy.`);
+      return null;
+    }
+    const days = parseReport(await response.text());
+    if (days.length === 0) {
+      console.warn('Daily report: the fetched file has no days in it; showing the kept copy.');
+      return null;
+    }
+    const named = days.some((d) => d.groups.some((g) => g.items.some((item) => BRANCH_NAME.test(item))));
+    if (named) {
+      console.warn('Daily report: the fetched file names a branch; showing the kept copy.');
+      return null;
+    }
+    return days;
+  } catch {
+    console.warn('Daily report: GitHub could not be reached; showing the kept copy.');
+    return null;
+  }
+}
+
+export async function getReport(): Promise<ReportDay[]> {
+  const token = process.env.REPORT_GITHUB_TOKEN;
+  return (token ? await fetchedReport(token) : null) ?? bundledReport();
 }

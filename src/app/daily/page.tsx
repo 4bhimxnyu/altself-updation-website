@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 import { PageHead } from '../../components/shared';
-import { readReport, type ReportGroup } from '../../data/report';
+import { getReport, type ReportGroup } from '../../data/report';
+
+// Ask for a newer report at most this often, in seconds (kept equal to REPORT_REFRESH_SECONDS).
+export const revalidate = 300;
 
 /** Shows `code` and **bold** from the report as they are meant to look. */
 function Inline({ text }: { text: string }): ReactNode {
@@ -31,8 +34,8 @@ function Group({ group, className }: { group: ReportGroup; className: string }) 
   );
 }
 
-export default function Daily() {
-  const days = readReport();
+export default async function Daily() {
+  const days = await getReport();
   return (
     <>
       <PageHead title="Day by day">
