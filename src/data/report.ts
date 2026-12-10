@@ -3,10 +3,14 @@ import { join } from 'node:path';
 
 // The Daily page shows `report.md` from the AltSelf repository.
 //
-// With REPORT_GITHUB_TOKEN set (a read-only token for that one repository), the page reads the
-// newest file from GitHub and checks again every few minutes, so a change to the report shows
-// up on the site with no deploy. Without the token, or when GitHub cannot be reached, it shows
-// the copy kept here in `src/data/report.md`.
+// The page looks for the newest report in three places, in this order, and checks again every
+// few minutes, so a change to the report shows up on the site with no deploy:
+//
+// 1. The AltSelf repository itself, when REPORT_GITHUB_TOKEN is set (a read-only token for that
+//    one repository). Optional.
+// 2. `src/data/report.md` on `main` of this site's own repository on GitHub. That repository is
+//    public, so this needs no token: commit the newest report there and the page follows.
+// 3. The copy of `src/data/report.md` that was built into the site, when GitHub cannot be reached.
 //
 // The client sees the two names and what was merged, but no branch names. A fetched report that
 // still names a branch is not shown; the copy is used until the report is corrected.
@@ -21,7 +25,9 @@ export interface ReportDay {
   groups: ReportGroup[];
 }
 
-const SOURCE = 'https://api.github.com/repos/reckless-sherixx/AltSelf/contents/report.md?ref=main';
+const PRIVATE_SOURCE = 'https://api.github.com/repos/reckless-sherixx/AltSelf/contents/report.md?ref=main';
+const PUBLIC_SOURCE =
+  'https://raw.githubusercontent.com/4bhimxnyu/altself-updation-website/main/src/data/report.md';
 
 /** How often, in seconds, the site asks GitHub for a newer report. */
 export const REPORT_REFRESH_SECONDS = 300;
@@ -60,16 +66,9 @@ function bundledReport(): ReportDay[] {
   return parseReport(readFileSync(join(process.cwd(), 'src/data/report.md'), 'utf8'));
 }
 
-async function fetchedReport(token: string): Promise<ReportDay[] | null> {
+async function fetchedReport(url: string, headers: Record<string, string>): Promise<ReportDay[] | null> {
   try {
-    const response = await fetch(SOURCE, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github.raw+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-      },
-      next: { revalidate: REPORT_REFRESH_SECONDS },
-    });
+    const response = await fetch(url, { headers, next: { revalidate: REPORT_REFRESH_SECONDS } });
     if (!response.ok) {
       console.warn(`Daily report: GitHub answered ${response.status}; showing the kept copy.`);
       return null;
@@ -93,5 +92,12 @@ async function fetchedReport(token: string): Promise<ReportDay[] | null> {
 
 export async function getReport(): Promise<ReportDay[]> {
   const token = process.env.REPORT_GITHUB_TOKEN;
-  return (token ? await fetchedReport(token) : null) ?? bundledReport();
+  const fromAltSelf = token
+    ? await fetchedReport(PRIVATE_SOURCE, {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github.raw+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      })
+    : null;
+  return fromAltSelf ?? (await fetchedReport(PUBLIC_SOURCE, {})) ?? bundledReport();
 }

@@ -4,8 +4,8 @@ What changed in this repository each day, in plain words, for the client. Newest
 
 **How this file is kept**
 
-- One section per day. Each section covers every branch, not only `main`.
-- Each section says what was merged into `main`, what Abhimanyu changed, what Vidyansh changed, and what is still open.
+- One section per day. Each section covers all work in the repository, merged or not.
+- Each section says what was merged, what Abhimanyu changed, what Vidyansh changed, and what is still open. It describes the work, not the branch it is on.
 - It is updated at the end of each working session, in its own small pull request.
 - It records changes to this repository only. It holds no keys, phone numbers, email addresses or other personal data.
 
@@ -15,11 +15,11 @@ What changed in this repository each day, in plain words, for the client. Newest
 
 **Merged**
 
-- Nothing yet today.
+- #195 This daily report.
 
 **Abhimanyu**
 
-- Started this daily report.
+- Started this report (#195, merged).
 
 **Vidyansh**
 
@@ -27,9 +27,9 @@ What changed in this repository each day, in plain words, for the client. Newest
 
 **Open**
 
-- Two Home screens are ready, so either can be shipped: the orb Home and the new altbot Home, which is what the app shows today. Which one the app should show is still to be decided.
-- Not yet a pull request: a request Alt cannot do, such as ordering groceries, is declined with an offer of the nearest thing it can do, in place of being turned into a calendar event; and a short follow-up such as "send the same again" keeps the message it refers to.
-- Vidyansh: fixes from device test run 6, not yet merged.
+- The two Home screens are now kept as two separate versions, so either can be shipped: the orb Home and the new altbot Home, which is what the app shows today. Which one the app should show is still to be decided.
+- Not yet merged: a request Alt cannot do, such as ordering groceries, is declined with an offer of the nearest thing it can do, in place of being turned into a calendar event; and a short follow-up such as "send the same again" keeps the message it refers to.
+- Vidyansh's fixes from device test run 6, not yet merged.
 
 ---
 
@@ -43,7 +43,7 @@ What changed in this repository each day, in plain words, for the client. Newest
 
 - No commits. The day went on testing the new altbot Home and the email flow on a phone.
 
-**Vidyansh**
+**Vidyansh** (fixes from device test run 6)
 
 - Stop works in an agent chat while the answer is still coming, and a stopped answer stays on screen, marked as cut, with what a running tool had already done.
 - A chat row can be swiped to archive inside the tab pages, and a closed row no longer catches the swipe that turns the page to Home.
@@ -66,10 +66,10 @@ What changed in this repository each day, in plain words, for the client. Newest
 **Abhimanyu**
 
 - All of the pull requests above.
-- The orb Home as the app's Home, with the altbot Home kept in the code and switched off.
-- Work on requests Alt cannot do: see "Open" under 10 December.
+- A separate version with the orb Home as the app's Home, the altbot Home kept in the code and switched off.
+- The fix for requests Alt cannot do: see "Open" under 10 December.
 
-**Vidyansh**
+**Vidyansh** (agent work)
 
 - A routine can be set up from any chat, and only from words the person was shown or wrote themselves.
 - A "yes" sets up a routine only when it answers the routine's own question.
@@ -89,6 +89,6 @@ What changed in this repository each day, in plain words, for the client. Newest
 - The Personal information and photo work above.
 - First build of the altbot Home (merged the next day as #185) and of the rename to Alt (#184).
 
-**Vidyansh**
+**Vidyansh** (agent work)
 
 - The launch cover steps aside when the sign-in gate shows its retry screen.
