@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '8 December 2026';
+export const lastUpdated = '10 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,13 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '10 Dec',
+    kind: 'testing',
+    title: 'A daily report of what changed',
+    body: 'Each day now has a plain record of what was merged, what each person worked on and what is still open. It is on the Daily page.',
+    state: 'Merged',
+  },
   {
     date: '8 Dec',
     kind: 'app',
@@ -384,6 +391,7 @@ export const testSets = [
 ];
 
 export const pages = [
+  { to: '/daily', name: 'Daily', line: 'What changed each day: merged, in progress and still open.' },
   { to: '/progress', name: 'Progress', line: 'Five stages, what the app does today, and what testing has proven.' },
   { to: '/architecture', name: 'Architecture', line: 'The parts of the system and how a request moves through them.' },
   { to: '/backend', name: 'Backend', line: 'How the brain decides, asks for approval, acts once and checks.' },
