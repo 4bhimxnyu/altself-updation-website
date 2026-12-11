@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '10 December 2026';
+export const lastUpdated = '11 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,27 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '11 Dec',
+    kind: 'app',
+    title: 'Leaving a chat keeps Alt’s answer',
+    body: 'Alt finishes its answer when you leave the chat; only Stop cuts it. This is in the agent version, which we are testing right now.',
+    state: 'Merged',
+  },
+  {
+    date: '11 Dec',
+    kind: 'backend',
+    title: 'Fixes from testing on a phone',
+    body: 'A stopped answer stays on screen, Forget removes a fact everywhere, and chatting has no daily limit. In the agent version; the retest is still to come.',
+    state: 'Merged',
+  },
+  {
+    date: '11 Dec',
+    kind: 'backend',
+    title: 'The agent version has the newest app work',
+    body: 'It now carries the chat cards, the Send button that becomes Stop, and the names Alt and altbot.',
+    state: 'Merged',
+  },
   {
     date: '10 Dec',
     kind: 'testing',
