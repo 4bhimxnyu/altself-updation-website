@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '11 December 2026';
+export const lastUpdated = '12 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,20 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '12 Dec',
+    kind: 'backend',
+    title: 'The agent version is merged into the main app',
+    body: 'The agent that runs every chat, with the fixes from phone testing, is now part of the main app. It is not released yet; we are testing right now.',
+    state: 'Merged',
+  },
+  {
+    date: '12 Dec',
+    kind: 'app',
+    title: 'Alt speaks first',
+    body: 'Alt can start the conversation, plan the day, draft and chase replies, and learn how the person writes. Its work also reaches the lock screen and widgets.',
+    state: 'Merged',
+  },
   {
     date: '11 Dec',
     kind: 'app',
