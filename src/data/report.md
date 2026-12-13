@@ -4,6 +4,51 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 13 December 2026
+
+**Merged**
+
+- #204 Replies go to the right people, and requests that have expired are closed quietly.
+
+**Vidyansh**
+
+- The work in #204.
+
+**Open**
+
+- No hand testing yet on the merged app.
+
+---
+
+## 12 December 2026
+
+**Merged**
+
+- #203 The agent version is merged into the main app. It is not released yet.
+- #202 Alt speaks first: it plans the day, drafts replies, keeps rooms up to date and learns from what it reads. Merged into the agent version, then into the main app with #203.
+
+**Abhimanyu**
+
+- No commits.
+
+**Vidyansh** (72 commits)
+
+- Fixes from three more rounds of device testing and review, before the merge.
+- Replies: a reply is tied to the mail it answers, and no mail gets two drafts.
+- Time: a reminder fires on time, and dates in a mail are read from the mail's own date.
+- Memory: what Alt knows shows plain sentences, and every line can be opened to correct or forget it.
+
+**Testing**
+
+- No hand tests were run on 12 December.
+
+**Open**
+
+- The test phone still runs the older agent version. Updating it needs a database change and a new phone build.
+- Retest forgetting and the daily chat limit on the merged app.
+
+---
+
 ## 11 December 2026
 
 **Merged**
@@ -26,16 +71,17 @@ What changed each day, in short, for the client. Newest day first.
 
 **Testing** (the agent version)
 
-- By hand on the phone: 50 of 300 tests have a verdict.
-- Passed: Alt remembers facts across chats, and a corrected fact replaces the old one.
+- By hand on the phone: 63 of 300 tests have a verdict by the end of the day.
+- Passed: Alt remembers facts across chats, a corrected fact replaces the old one, and goals can be added, finished and undone from chat.
 - Failed: a forgotten fact left the memory page but was still used in a new chat. The fix is in #200; it is not yet retested.
+- Failed: a question Alt raises with answers to tap is never shown in the chat.
 - Not as expected: the Data and Privacy screen does not mention the outside memory service.
-- A bug list for the developer: 29 bugs, four of them top priority.
+- A bug list for the developer: 37 items. The most noticeable: buttons that show no sign of working for a few seconds, so they get tapped twice.
 
 **Open**
 
 - Retest forgetting and the daily chat limit with the fixes in #200.
-- 250 of 300 hand tests have no verdict yet.
+- 237 of 300 hand tests have no verdict yet.
 
 ---
 
