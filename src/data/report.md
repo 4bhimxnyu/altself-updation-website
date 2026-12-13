@@ -29,7 +29,7 @@ What changed each day, in short, for the client. Newest day first.
 
 **Abhimanyu**
 
-- No commits.
+- Tested the agent version by hand on the phone.
 
 **Vidyansh** (72 commits)
 
@@ -37,10 +37,6 @@ What changed each day, in short, for the client. Newest day first.
 - Replies: a reply is tied to the mail it answers, and no mail gets two drafts.
 - Time: a reminder fires on time, and dates in a mail are read from the mail's own date.
 - Memory: what Alt knows shows plain sentences, and every line can be opened to correct or forget it.
-
-**Testing**
-
-- No hand tests were run on 12 December.
 
 **Open**
 
