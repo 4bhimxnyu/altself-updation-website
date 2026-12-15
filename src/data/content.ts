@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '13 December 2026';
+export const lastUpdated = '15 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,13 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '15 Dec',
+    kind: 'backend',
+    title: 'A tidy-up of the code',
+    body: 'Unused code and old notes were removed across the app and the server. Nothing changes in how the app behaves, and all the automated tests still pass.',
+    state: 'Merged',
+  },
   {
     date: '13 Dec',
     kind: 'backend',
