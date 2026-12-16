@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '15 December 2026';
+export const lastUpdated = '16 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,13 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '16 Dec',
+    kind: 'app',
+    title: 'Profile in dark mode is plain, not blue',
+    body: 'Dark screens no longer have the blue glow behind them, and Profile shows how many open loops and signed-in devices there are. Not yet checked on a phone.',
+    state: 'Merged',
+  },
   {
     date: '15 Dec',
     kind: 'backend',
