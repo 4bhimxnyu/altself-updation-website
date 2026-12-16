@@ -4,6 +4,64 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 16 December 2026
+
+**Merged**
+
+- Nothing.
+
+**Abhimanyu**
+
+- Retested forgetting by hand on the phone.
+- Asked for a new Profile page: the current one is not the intended look, and its dark mode reads as blue. In progress.
+
+**Vidyansh**
+
+- Not yet merged: an action Alt takes unasked gets a card, and a chat answer that stalls now ends.
+
+**Testing** (the merged app)
+
+- Forgetting, retest: Alt recalled the new test word and no longer gave back the old one. The last step, a new chat that should not know the word, is still to do.
+- Finding for the developer: forgetting one item also removed about 23 of Alt's stored replies from several days.
+- Sign-in on the test set-up was blocked for a while by a wrong test code. Fixed; not an app fault.
+
+**Open**
+
+- Finish the forgetting retest; retest the question block and the daily chat limit.
+- The new Profile page.
+
+---
+
+## 15 December 2026
+
+**Merged**
+
+- #206 A tidy-up of the code: clearer comments, unused code removed. No change in how the app behaves.
+
+**Abhimanyu**
+
+- Had the merged app built and installed on the test phone.
+
+**Vidyansh**
+
+- The work in #206.
+
+**Testing** (the merged app)
+
+- The merged app runs on the test phone with its new name, Alt, and the new Home.
+- Profile: the first-level page and Personal information are in the app. Vault is not built.
+- Forgetting, first look: a word that leaked before the fix was still recalled, so older leaked data was not cleaned up.
+
+---
+
+## 14 December 2026
+
+**Merged**
+
+- Nothing. No commits and no testing that day.
+
+---
+
 ## 13 December 2026
 
 **Merged**
