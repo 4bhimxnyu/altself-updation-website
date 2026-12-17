@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '16 December 2026';
+export const lastUpdated = '17 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,20 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '17 Dec',
+    kind: 'app',
+    title: 'New Home built: a living altbot, and Alt offers what is waiting',
+    body: 'altbot smiles when the app opens and then rests. A waiting approval shows in a thought cloud, the voice button opens a listening screen, and Needs you is a simple page. First look on the test phone showed the layout; the animations are still to be checked there.',
+    state: 'In progress',
+  },
+  {
+    date: '17 Dec',
+    kind: 'design',
+    title: 'Home redesigned, with three altbot animations',
+    body: 'Home is redrawn in dark and light with twelve altbot expressions. Three animations were made in Blender: resting, suggestion and greeting.',
+    state: 'Built',
+  },
   {
     date: '16 Dec',
     kind: 'app',

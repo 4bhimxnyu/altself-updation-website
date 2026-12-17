@@ -4,7 +4,7 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
-## 16 December 2026
+## 17 December 2026
 
 **Merged**
 
@@ -12,8 +12,51 @@ What changed each day, in short, for the client. Newest day first.
 
 **Abhimanyu**
 
+- Redesigned Home in Figma, dark and light: altbot in the middle, a greeting, a line that changes, three suggestions and a round voice button.
+- Gave altbot twelve expressions, and a living rest state that blinks, breathes and glances.
+- Had three animations made in Blender: resting, suggestion and greeting. One file serves dark and light.
+- Designed and approved a new Home flow: greeting on open, Alt offering a waiting approval, a new Needs you page, and a listening screen.
+- Had the flow built in the app. Waiting to be merged as #210.
+
+**Vidyansh**
+
+- No new merges today.
+
+**New Home in the app** (#210, not yet merged)
+
+- altbot smiles when the app opens, then rests.
+- A waiting approval shows in a thought cloud; a tap opens it, Not now puts it away.
+- The voice button opens the listening screen in 200 ms; Close shrinks it back.
+- Needs you is a page in the Home style instead of a card deck.
+
+**Testing**
+
+- #210: type check and lint clean; 2,098 of 2,099 phone tests pass.
+- The one failing test is an older Profile test that also fails without #210.
+- First look on the test phone: the new Home layout shows correctly.
+- Found on the phone: the dark background read as blue. Fixed, not yet in #210.
+- Found on the phone: altbot does not move. The installed app cannot play the animation files; a new build is being made.
+- Found on the phone: the screen-growing motion looked poor. Reworked, not yet seen again.
+
+**Open**
+
+- Finish the new app build and check the animations and the reworked motion on the phone.
+- The Done button on the listening screen waits for the voice service.
+- Fix the older Profile test.
+- Still open from 16 December: the forgetting retest, the question block and the daily chat limit.
+
+---
+
+## 16 December 2026
+
+**Merged**
+
+- #209 Profile: plain dark background with no blue glow, and counts on Open loops and Devices.
+
+**Abhimanyu**
+
 - Retested forgetting by hand on the phone.
-- Asked for a new Profile page: the current one is not the intended look, and its dark mode reads as blue. In progress.
+- Asked for a new Profile page: the old one was not the intended look and its dark mode read as blue. Built and merged as #209.
 
 **Vidyansh**
 
@@ -28,7 +71,7 @@ What changed each day, in short, for the client. Newest day first.
 **Open**
 
 - Finish the forgetting retest; retest the question block and the daily chat limit.
-- The new Profile page.
+- The new Profile page has not been checked on a phone yet.
 
 ---
 
