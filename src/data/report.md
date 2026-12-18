@@ -4,6 +4,86 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 18 December 2026
+
+**Merged**
+
+- Nothing. #210 and #212 wait for review.
+
+**Abhimanyu**
+
+- Set the rules for a voice chat: Alt listens again after each answer, and the chat closes after 5 seconds of silence.
+- Approved the listening-again screen, six mood animations and the live Writing cards for Gmail, Calendar and Notion.
+- Tested the app on the phone through the evening; four test rounds were recorded and reviewed.
+- Approved moving the test servers to current main, with database changes 64 to 96 applied to the hosted project.
+
+**Vidyansh**
+
+- No new merges today.
+- To note: the hosted database now has changes 64 to 96, and #212 touches the voice service and the card builder.
+
+**New on Home** (#210, not yet merged)
+
+- The screen after a request: what you asked, where Alt is with it, then Alt's answer.
+- Six moods on their real events: joyful, excited, working, focused, all done, no connection, something is wrong.
+- A failure shows one plain line instead of technical text.
+- A draft that needs your OK writes itself out on Home as a card, then shows Approve and Edit.
+- Home greets by the hour, with a late-night line from eleven until four.
+
+**Found in the recorded phone test** (27 minutes, 25 faults listed)
+
+- The voice call closed while the card was still being written, and the card was lost.
+- Only the last spoken sentence was kept as the request; an okay said while waiting replaced it.
+- Alt's speech cut out part-way on every action request.
+- Action requests took 35 to 50 seconds.
+- The approval card showed Alt's inner reasoning, and a new event's card had no date.
+- The card's editor was covered by the keyboard.
+
+**Fixed on the phone** (#210)
+
+- A draft now stays on Home, with its own Approve, when the call ends by itself.
+- The request on screen is everything said since Alt's last answer, and it stays while Alt works.
+- A card reads as its own answer: one status line, no Reply button, no second approval chip.
+- The card's editor stays above the keyboard.
+- A long address is drawn smaller before it is cut.
+- A wait past ten seconds says Alt is still working.
+- A plan made in a call stays within reach on Home after the call ends.
+- The line under the greeting no longer offers booking or ordering.
+
+**Fixed on the server** (#212, not yet merged)
+
+- Speech no longer stalls while the brain works in silence after its first words.
+- The card's reason for your own request now reads: You asked for this.
+- A new event's card says its date, for example Sat 21 Nov, 11:00 AM to 12:30 PM.
+- The spoken form 20th of December is read as a date.
+
+**Testing**
+
+- Phone, whole suite after the fixes: 2,127 of 2,128 pass.
+- The one failure is the older Profile test, which also failed before today.
+- #210: type check and lint clean. New tests cover each phone fix.
+- Voice service: 66 of 66 pass, type check clean.
+- Brain: type check clean; 259 tests that need no database pass.
+- Brain tests that need the local database could not run on this computer; the pull request checks must confirm them.
+- Seen working on the phone before the fixes: typed email to card to Approve, Review it, the no-connection screen, memory across calls, light theme.
+- Tonight's fixes are not yet seen on the phone; the test servers are stopped.
+- Correction to an earlier note: four writing-card tests were reported as passing while their file was not loading. Fixed; they run now.
+
+**Open**
+
+- Try tonight's fixes on the phone.
+- The 35 to 50 second wait is server work: two model calls and about a hundred database steps in a row.
+- The local test overstates that wait, because the laptop is far from the database.
+- A request for an email and an event together becomes a plan, not two cards.
+- An approved event appeared again as waiting; not yet explained.
+- Whether the test emails arrived is not confirmed.
+- The Needs you pill still opens the older approval screen.
+- Alt floating on Profile covers part of some rows.
+- Six languages still use voices the current ElevenLabs plan cannot speak with.
+- Fix the older Profile test.
+
+---
+
 ## 17 December 2026
 
 **Merged**

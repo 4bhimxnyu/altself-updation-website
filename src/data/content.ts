@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '17 December 2026';
+export const lastUpdated = '18 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,27 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '18 Dec',
+    kind: 'testing',
+    title: 'Recorded phone test: 25 faults found, the main ones fixed',
+    body: 'A 27 minute test on the phone was recorded and reviewed. The voice call no longer loses a draft when it closes, the request on screen keeps everything that was said, and the card editor stays above the keyboard. Phone tests: 2,127 of 2,128 pass. The fixes are not yet tried on the phone, and action requests still take 35 to 50 seconds.',
+    state: 'In progress',
+  },
+  {
+    date: '18 Dec',
+    kind: 'backend',
+    title: 'Speech no longer stalls while Alt works, and cards read plainly',
+    body: 'Alt went quiet part-way through every action request; that is fixed in the voice service. The approval card now says You asked for this in place of inner reasoning, and a new event shows its date. Waiting for review as #212.',
+    state: 'In progress',
+  },
+  {
+    date: '18 Dec',
+    kind: 'app',
+    title: 'Drafts write themselves out on Home, and altbot shows six moods',
+    body: 'An email, event or note that needs your OK is written out on Home as a card, then shows Approve and Edit. altbot shows joyful, excited, working, focused, all done, no connection and something is wrong on their real events. Part of #210, not yet merged.',
+    state: 'In progress',
+  },
   {
     date: '17 Dec',
     kind: 'app',
