@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '18 December 2026';
+export const lastUpdated = '20 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -19,6 +19,13 @@ export const figures = [
 // kind: app | backend | design | testing
 export const updates = [
   {
+    date: '20 Dec',
+    kind: 'backend',
+    title: 'Three fixes from the phone check',
+    body: 'Alt asks with a card before setting a reminder nobody asked for, the Send button no longer sticks on Stop, and a request to only read a web page gets a card. The new Home and the voice fixes were merged the same day.',
+    state: 'Merged',
+  },
+  {
     date: '18 Dec',
     kind: 'testing',
     title: 'Recorded phone test: 25 faults found, the main ones fixed',
@@ -29,22 +36,22 @@ export const updates = [
     date: '18 Dec',
     kind: 'backend',
     title: 'Speech no longer stalls while Alt works, and cards read plainly',
-    body: 'Alt went quiet part-way through every action request; that is fixed in the voice service. The approval card now says You asked for this in place of inner reasoning, and a new event shows its date. Waiting for review as #212.',
-    state: 'In progress',
+    body: 'Alt went quiet part-way through every action request; that is fixed in the voice service. The approval card now says You asked for this in place of inner reasoning, and a new event shows its date. Merged together with its review fixes.',
+    state: 'Merged',
   },
   {
     date: '18 Dec',
     kind: 'app',
     title: 'Drafts write themselves out on Home, and altbot shows six moods',
-    body: 'An email, event or note that needs your OK is written out on Home as a card, then shows Approve and Edit. altbot shows joyful, excited, working, focused, all done, no connection and something is wrong on their real events. Part of #210, not yet merged.',
-    state: 'In progress',
+    body: 'An email, event or note that needs your OK is written out on Home as a card, then shows Approve and Edit. altbot shows joyful, excited, working, focused, all done, no connection and something is wrong on their real events.',
+    state: 'Merged',
   },
   {
     date: '17 Dec',
     kind: 'app',
     title: 'New Home built: a living altbot, and Alt offers what is waiting',
     body: 'altbot smiles when the app opens and then rests. A waiting approval shows in a thought cloud, the voice button opens a listening screen, and Needs you is a simple page. First look on the test phone showed the layout; the animations are still to be checked there.',
-    state: 'In progress',
+    state: 'Merged',
   },
   {
     date: '17 Dec',
