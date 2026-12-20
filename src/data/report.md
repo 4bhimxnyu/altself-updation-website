@@ -4,6 +4,66 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 20 December 2026
+
+Covers 19 and 20 December. Abhimanyu was off on the 19th.
+
+**Merged**
+
+- #210 Home: living altbot, a waiting approval offered on Home, the voice screen, Needs you as a page, moods and the Writing card.
+- #213 Home review fixes for #210.
+- #212 Voice and cards: speech survives the silent gap, cards speak to the person.
+- #214 Review fixes for #212.
+- #207 Unasked writes get a card, stalled chat streams end, read-only web steps move to the check.
+- #211 Daily report for 17 and 18 December.
+
+**Abhimanyu**
+
+- Looked into putting Alt on an iPhone. The app is already set up for iPhone builds in the cloud.
+- An iPhone build needs a paid Apple Developer account and access to the Alt build project. No build made yet.
+- The client website now shows the merges and the report up to 18 December.
+
+**Vidyansh**
+
+- Reviewed #210 and #212 and fixed what the reviews found, as #213 and #214.
+- Finished #207 after three review rounds.
+- Merged all six pull requests into main.
+
+**Fixed in review: Home** (#213)
+
+- The microphone opens only on a fresh tap, never from an old one.
+- A call that fails to start says so at once instead of showing Connecting.
+- Nothing moves, and nothing waiting is used up, while Home is not in front.
+- In a call started over a chat request, Type opens the chat and leaves that answer going.
+- The call caption keeps Alt's whole answer across its spoken parts.
+- The older Profile test was repaired.
+
+**Fixed in review: voice and cards** (#214)
+
+- You asked for this shows only on the first action the person asked for; anything Alt added gets a neutral line.
+- A spoken date needs a whole month name, so a phrase like 3 of Jane's team is not read as a date.
+- The fix for speech stalling now also holds when other events arrive during the silence.
+
+**Fixed in review: asking and web steps** (#207)
+
+- A thanks after Alt's confirmation no longer lets a repeated write run.
+- A yes never answers for a write Alt has already made.
+- A web step that reads and then acts is refused with a hint to split it.
+
+**Testing**
+
+- No new test run was made for this report; each pull request carries its own results.
+- The fixes from 18 December are still not tried on the phone.
+
+**Open**
+
+- Try the merged Home and voice fixes on the phone.
+- Decide on the Apple Developer account for the iPhone build.
+- Still open from 18 December: the 35 to 50 second wait on action requests.
+- Still open from 18 December: an email and an event in one request becomes a plan, not two cards.
+
+---
+
 ## 18 December 2026
 
 **Merged**
