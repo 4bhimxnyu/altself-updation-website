@@ -4,6 +4,74 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 21 December 2026
+
+Covers the night of 20 December into the early hours of 21 December.
+
+**Major updates**
+
+- Alt's backend is deployed for the first time, on the client's own hosting account, in Singapore.
+- Its health check passes from the outside: database, job runner and Google encryption.
+- Almost every outside service Alt uses now sits on the client's own accounts.
+- Not yet tested end to end: nobody has signed in to the app against the new backend.
+
+**Merged**
+
+- #216 Alt makes pictures in the chat again.
+- #217 The hosted backend can receive its Google credential as a secret setting.
+- #218 The phone app builds for release again.
+- #215 Daily report for 19 and 20 December.
+
+**Abhimanyu: client accounts**
+
+- Google Cloud: encryption key service switched on, key ring and health key created in Singapore.
+- Firebase: push notifications set up with the Android app registered.
+- Supabase: a new, empty database in Singapore with all 97 migrations applied.
+- Supabase: phone sign-in on with fixed test numbers, so testing needs no SMS service.
+- Supabase: a private storage bucket and its keys.
+- Composio: Gmail, Google Calendar, Slack and Notion connections, and the webhook to the backend.
+- Gemini, Supermemory, Sentry, Browserbase and ElevenLabs: new keys on the client's accounts.
+- Expo: build settings and the push file uploaded to the client's build project.
+- The voice call service and the main AI model stay on the earlier keys for now.
+
+**Abhimanyu: deployment**
+
+- Created the hosting project with three services: api, worker and voice.
+- Deployed current main to all three, worker first, then api, then voice.
+- The public address first pointed at the wrong port and answered with an error; corrected.
+- Wrote #217, since the hosting has no file to hold the Google credential.
+- Found why the first release build of the app failed and fixed it as #218.
+- Three of altbot's mood pictures shared a name with their animations; the stills are renamed.
+- A new test now fails if two pictures would clash that way again.
+
+**Vidyansh**
+
+- #216: a picture the person asks for in chat is made directly, with no approval card.
+- Try again on a failed picture makes it again and keeps the chat and the gallery in step.
+- A picture can be remade a limited number of times; after that the app says to ask anew.
+
+**Testing**
+
+- #217: 65 tests pass; an encrypt and decrypt round trip against Google's key service worked.
+- #218: 65 altbot and picture-name tests pass; the new test fails when a clashing pair is put back.
+- Both database addresses connected with the backend's own login.
+- Storage keys reached the bucket; Composio confirmed each of the four connections.
+- All three services report success on the hosting; the voice service registered for calls.
+- An unsigned webhook call was refused, as it should be.
+- The first app build failed; a second, with the fix, was still building when this was written.
+- Not run: the full phone suite, the backend's own tests, and any sign-in on the new setup.
+
+**Open**
+
+- Install the new build and sign in with a test number: the first end-to-end test.
+- Connect Gmail or Calendar in the app to prove the new Composio account.
+- On the client's free voice plan only the English voice works; six languages need a paid plan.
+- Tester and store builds wait on the owner confirming each outside service's terms.
+- Connect the code repository to the hosting so updates do not depend on one computer.
+- Move the voice call service and the main AI model to the client's accounts.
+
+---
+
 ## 20 December 2026
 
 Covers 19 and 20 December. Abhimanyu was off on the 19th.

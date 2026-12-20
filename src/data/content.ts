@@ -20,6 +20,13 @@ export const figures = [
 export const updates = [
   {
     date: '21 Dec',
+    kind: 'backend',
+    title: 'Alt’s server is live on the client’s own accounts',
+    body: 'The server was deployed for the first time, in Singapore, and its health check passes: database, job runner and encryption. The database, storage, sign-in and almost every outside service now sit on the client’s accounts. Nobody has signed in to the app against it yet; a new app build is being made for that.',
+    state: 'Server ready',
+  },
+  {
+    date: '21 Dec',
     kind: 'app',
     title: 'The phone app builds for release again',
     body: 'A release build of the phone app was failing because three altbot pictures shared names with their animations. They are renamed and the build packs again.',
@@ -29,7 +36,7 @@ export const updates = [
     date: '21 Dec',
     kind: 'backend',
     title: 'A step towards the hosted deployment',
-    body: 'The server can now read its cloud key service sign-in from the host’s own secret store, which the hosting needs. Checked against the real key service; nothing is deployed yet.',
+    body: 'The server can now read its cloud key service sign-in from the host’s own secret store, which the hosting needs. Checked against the real key service.',
     state: 'Merged',
   },
   {
