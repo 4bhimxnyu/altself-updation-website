@@ -20,6 +20,13 @@ export const figures = [
 export const updates = [
   {
     date: '20 Dec',
+    kind: 'app',
+    title: 'Alt makes pictures in the chat again',
+    body: 'Ask for a picture in a chat and it appears there, with Try again if it fails. The same daily limits and checks apply as before. Not yet tried on the phone.',
+    state: 'Merged',
+  },
+  {
+    date: '20 Dec',
     kind: 'backend',
     title: 'Three fixes from the phone check',
     body: 'Alt asks with a card before setting a reminder nobody asked for, the Send button no longer sticks on Stop, and a request to only read a web page gets a card. The new Home and the voice fixes were merged the same day.',
