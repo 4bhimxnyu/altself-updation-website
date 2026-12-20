@@ -20,6 +20,13 @@ export const figures = [
 export const updates = [
   {
     date: '21 Dec',
+    kind: 'app',
+    title: 'The phone app builds for release again',
+    body: 'A release build of the phone app was failing because three altbot pictures shared names with their animations. They are renamed and the build packs again.',
+    state: 'Merged',
+  },
+  {
+    date: '21 Dec',
     kind: 'backend',
     title: 'A step towards the hosted deployment',
     body: 'The server can now read its cloud key service sign-in from the host’s own secret store, which the hosting needs. Checked against the real key service; nothing is deployed yet.',
