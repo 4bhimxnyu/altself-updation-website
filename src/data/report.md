@@ -13,8 +13,9 @@ Covers the night of 20 December into the early hours of 21 December.
 - Alt's backend is deployed for the first time, on the client's own hosting account, in Singapore.
 - Its health check passes from the outside: database, job runner and Google encryption.
 - Almost every outside service Alt uses now sits on the client's own accounts.
-- A new build of the app, pointing at the new backend, is ready to install.
-- Not yet tested end to end: nobody has signed in to the app against the new backend.
+- A new build of the app runs on a phone against the new backend, with no laptop involved.
+- First sign-in, first chat with Alt and a first email account connection all worked there.
+- Voice calls do not start yet: the hosting trial gives each service too little memory.
 
 **Merged**
 
@@ -45,6 +46,16 @@ Covers the night of 20 December into the early hours of 21 December.
 - Three of altbot's mood pictures shared a name with their animations; the stills are renamed.
 - A new test now fails if two pictures would clash that way again.
 
+**Abhimanyu: first test on the phone**
+
+- Installed the new build and signed in with a test number.
+- The account first landed on the waiting list: a new database starts with sign-ups closed.
+- Opened sign-ups and turned on the 15 feature switches the test setup uses.
+- Left off, as in the test setup: the newer agent chat, notifications, push and routines.
+- Found why voice fails and opened #220, a setting that lowers the voice service's memory use.
+- Checked sign-in for testers: two test numbers work; the third was saved one digit short.
+- Saved the deployment's settings to a private file for the team.
+
 **Vidyansh**
 
 - #216: a picture the person asks for in chat is made directly, with no approval card.
@@ -59,14 +70,25 @@ Covers the night of 20 December into the early hours of 21 December.
 - Storage keys reached the bucket; Composio confirmed each of the four connections.
 - All three services report success on the hosting; the voice service registered for calls.
 - An unsigned webhook call was refused, as it should be.
-- The first app build failed; the second, with the fix, finished and is the real app on the new backend.
-- The finished build was checked to be the right app and version; it is not yet installed on a phone.
-- Not run: the full phone suite, the backend's own tests, and any sign-in on the new setup.
+- The first app build failed; the second, with the fix, finished and installs on a phone.
+- Sign-in on the phone: refused at first with the waiting list, then accepted once sign-ups were open.
+- Chat: Alt answered a greeting, and asked for an address when told to email someone unknown.
+- An email account connected through the client's Composio account, and its first read succeeded.
+- Voice: the call reaches the voice service, which then fails to start it three times.
+- The voice service was using 1,023 MB of its 1,024 MB limit.
+- Google refused both Gemini keys: the project has no billing credit. Search by meaning is skipped.
+- A number not on the test list could not sign in, as expected with no SMS service.
+- #220: 69 voice tests pass. Not yet tried on the hosting.
+- Not run: the full phone suite, the backend's own tests, an action with an approval card.
 
 **Open**
 
-- Install the new build and sign in with a test number: the first end-to-end test.
-- Connect Gmail or Calendar in the app to prove the new Composio account.
+- Hosting: add a card and move off the trial. Its small credit will otherwise stop all services.
+- Gemini: add billing credit to the client's project.
+- Replace the backend's Google key: part of it was shown in a working log by mistake.
+- Add a test number for each tester and fix the short one; each number is one account.
+- Merge #220, then retest voice with the lower memory setting.
+- Try an action with an approval card, and a voice call, on the new setup.
 - On the client's free voice plan only the English voice works; six languages need a paid plan.
 - Tester and store builds wait on the owner confirming each outside service's terms.
 - Connect the code repository to the hosting so updates do not depend on one computer.
