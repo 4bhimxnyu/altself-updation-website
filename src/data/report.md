@@ -13,6 +13,7 @@ Covers the night of 20 December into the early hours of 21 December.
 - Alt's backend is deployed for the first time, on the client's own hosting account, in Singapore.
 - Its health check passes from the outside: database, job runner and Google encryption.
 - Almost every outside service Alt uses now sits on the client's own accounts.
+- A new build of the app, pointing at the new backend, is ready to install.
 - Not yet tested end to end: nobody has signed in to the app against the new backend.
 
 **Merged**
@@ -58,7 +59,8 @@ Covers the night of 20 December into the early hours of 21 December.
 - Storage keys reached the bucket; Composio confirmed each of the four connections.
 - All three services report success on the hosting; the voice service registered for calls.
 - An unsigned webhook call was refused, as it should be.
-- The first app build failed; a second, with the fix, was still building when this was written.
+- The first app build failed; the second, with the fix, finished and is the real app on the new backend.
+- The finished build was checked to be the right app and version; it is not yet installed on a phone.
 - Not run: the full phone suite, the backend's own tests, and any sign-in on the new setup.
 
 **Open**

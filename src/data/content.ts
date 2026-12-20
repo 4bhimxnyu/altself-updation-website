@@ -22,7 +22,7 @@ export const updates = [
     date: '21 Dec',
     kind: 'backend',
     title: 'Alt’s server is live on the client’s own accounts',
-    body: 'The server was deployed for the first time, in Singapore, and its health check passes: database, job runner and encryption. The database, storage, sign-in and almost every outside service now sit on the client’s accounts. Nobody has signed in to the app against it yet; a new app build is being made for that.',
+    body: 'The server was deployed for the first time, in Singapore, and its health check passes: database, job runner and encryption. The database, storage, sign-in and almost every outside service now sit on the client’s accounts. A new build of the app that points at it is ready to install. Nobody has signed in against it yet.',
     state: 'Server ready',
   },
   {
