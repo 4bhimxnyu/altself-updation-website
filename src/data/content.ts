@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '21 December 2026';
+export const lastUpdated = '28 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -11,13 +11,41 @@ export const links = {
 export const figures = [
   { value: '4 of 5', label: 'stages built' },
   { value: '4 of 4', label: 'connectors working' },
-  { value: '126', label: 'pull requests merged' },
+  { value: '135', label: 'pull requests merged' },
   { value: '~5,000', label: 'automated test cases' },
   { value: '948', label: 'written manual tests' },
 ];
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '28 Dec',
+    kind: 'testing',
+    title: 'Build 1.1.0 run through the hands-on test card on a phone',
+    body: 'The new build was checked on an Android phone, station by station: sign-in, moving around, smoothness, chats, connectors, settings and interruptions. Most of the card passes, and Alt answers again in about six seconds. Faults found: a voice call ends after a few seconds with no message, the keyboard in a chat is not smooth, text is cut off on Home at the largest text size, and the floating orb covers some buttons. The PIN tests and the last sign-in step still need doing by hand.',
+    state: 'Tested, faults logged',
+  },
+  {
+    date: '25 Dec',
+    kind: 'backend',
+    title: 'Release 1.1.0 is live',
+    body: 'The server now runs release 1.1.0 with its health check passing. Alt can use a web browser in front of the person, with the live page shown in the chat and controls to take over or stop. Buying, sending, booking and signing in still need the person. Voice calls, which failed in production for two days, have their cause fixed.',
+    state: 'Live',
+  },
+  {
+    date: '25 Dec',
+    kind: 'backend',
+    title: 'A security audit of the whole product',
+    body: 'Sign-in, the database, the model guardrails, outside services and the phone app were audited, and every serious finding is fixed. No finding let a stranger without an account read anyone’s data. Each phone now proves itself with a secret kept in its keystore, and signing out ends that phone’s trust.',
+    state: 'Merged',
+  },
+  {
+    date: '25 Dec',
+    kind: 'app',
+    title: 'A smaller and smoother app',
+    body: 'The Android app is about a third of its old size, 240 MB down to 77 MB. The app repeats fewer reads and redraws far less while Alt writes a reply, so scrolling and chat are smoother.',
+    state: 'Merged',
+  },
   {
     date: '21 Dec',
     kind: 'backend',

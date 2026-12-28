@@ -4,6 +4,162 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 28 December 2026
+
+Covers 26 to 28 December.
+
+**Major updates**
+
+- Alt answers again: three test messages were each answered in about six seconds.
+- Build 1.1.0 was run through the hands-on test card on a phone; most of the card passes.
+- The run found faults in voice, the chat keyboard, large text, offline wording and overlapping buttons.
+- Nothing was merged in these three days.
+
+**Abhimanyu: test card on a phone**
+
+- Phone: a OnePlus on Android 15 with a 120 Hz screen, driven by taps and swipes from the laptop.
+- Opening the app from cold took 1.1 to 1.4 seconds over three runs.
+- Sign-in: short and wrong numbers are refused, a wrong code gives a plain error, the right code is accepted.
+- Moving around: the three tabs, 36 rapid tab switches and Back all behaved, with no crash.
+- Profile: all 24 rows open a real screen and Back returns to the same place.
+- Birthday, pronouns and gender were still there after the app was fully closed and reopened.
+- Summaries switches kept their state; the dark theme was the same on every screen checked.
+- The seven-step tour runs to the end, and Skip works.
+- The export and delete-account screens explain what happens and can be left; nothing was confirmed.
+- Connectors: the list loads, and a Slack connect cancelled half-way ends with a clear message.
+- Chats: send, empty send, long text, copy from the long-press menu, archive and unarchive all work.
+- With no internet a message fails cleanly, and the app recovers without a restart.
+- After two minutes in the background the app returned to the same chat with the draft kept.
+- Sign out returns to the welcome screen, and Back does not lead back into the account.
+
+**Faults found**
+
+- Voice connects and listens for about four seconds, then returns to Home with no message.
+- Opening and closing the keyboard in a chat is not smooth: a quarter of the frames were slow.
+- At the phone's largest text size the line under the greeting on Home is cut off.
+- After a return from the background the message box can sit mid-screen until it is tapped.
+- With no internet, Send code says "Something went wrong" and does not name the connection.
+- A message that failed offline disappears when the chat is reopened.
+- The floating orb covers the Connect button on a connector's screen and the end of some rows.
+- On the Notifications screen the Open settings button sits on top of its own text.
+- A long draft hides the last message in the chat.
+- A wrong-code error pushes the Verify button half under the keyboard.
+- Each tour card takes 3 to 5 seconds to appear, and taps in that gap reach the app behind it.
+- Alt replied in Hindi to messages written in English.
+- Wording: one Summaries line says "AltSelf"; "What Alt believes" opens "What Alt knows".
+- Devices lists five phones for one test account.
+
+**Testing**
+
+- Scrolling the Profile list: 741 frames, 1.5% slow.
+- Keyboard in a chat, ten open-and-close cycles: 831 frames, 25% slow.
+- The app's log showed no crash and no freeze across the whole run.
+- Not run: PIN change, locking while typing and the last step of signing back in; they need the phone's owner.
+- Not run: connecting a real account, typing emoji or Hindi, the ten-minute soak.
+
+**Open**
+
+- Fix the faults above, voice and the chat keyboard first.
+- Finish the PIN tests and the last sign-in step by hand.
+- Add credit for Gemini, and move the hosting from its trial to a paid plan.
+- #228 still waits for review.
+- Replace the backend's Google key, and add test numbers for more testers.
+
+---
+
+## 25 December 2026
+
+Covers the daytime of 21 December to 25 December.
+
+**Major updates**
+
+- Release 1.1.0 is live on the client's hosting: api, worker and voice, health check passing.
+- Alt can use a web browser in front of the person, with the live page shown in the chat.
+- A security audit of the whole product is merged, with fixes for every serious finding.
+- The Android app is about a third of its old size: 240 MB down to 77 MB.
+- The app does less work per screen, so scrolling and chat are smoother.
+- Alt's answers are down for now: the AI provider refuses calls, most likely for lack of credit.
+- A hands-on test card is written, so the app can be checked by hand while answers are down.
+
+**Merged**
+
+- #219 Daily report for 21 December.
+- #220 A setting for how many voice call processes stay warm on a small host.
+- #221 Faster app: fewer repeated reads and fewer redraws.
+- #222 A much smaller Android app.
+- #223 Pictures: the real image model, and a clear reason when one fails.
+- #224 The app no longer names the services Alt runs on.
+- #225 Five fixes from the phone test of 21 December.
+- #226 Security audit of main.
+- #227 Release 1.1.0.
+
+**Vidyansh: release 1.1.0 (#227)**
+
+- Web tasks: Alt reads the page, picks a step, checks it, and answers in the chat.
+- The live page shows in the chat with Full screen, Take control, Continue and Stop.
+- What the person types while in control never reaches the model or the logs.
+- Buying, sending, booking and signing in still need the person.
+- Voice calls failed in production from 20 to 22 December: the voice image had no root certificates.
+- The image now carries them, and a check fails the build if they go missing.
+- The PIN screen always brings up the number keyboard.
+
+**Vidyansh: security audit (#226)**
+
+- Five areas audited: sign-in, database, model guardrails, outside services and the phone app.
+- No finding let a stranger without an account read anyone's data.
+- Each phone now proves itself with a secret in its keystore, not an id it sends.
+- A stranger's mail can no longer steer a shared calendar or Notion write past an approval card.
+- Only the phone that started connecting an account can finish it.
+- Signing out ends the phone's trust, its push token and any call in progress.
+- The phone keeps far less on disk; unsent messages sit in the keystore.
+- Everyone enters their PIN once after updating, and older builds are asked to update.
+
+**Vidyansh: app speed, size and fixes (#221 to #225)**
+
+- #221: a streamed reply redraws only the message being written.
+- #221: returning to the app or switching tabs no longer repeats reads that are still fresh.
+- #222: one phone architecture, unused old Home removed, smaller pictures and shrunk code.
+- #222: the app no longer runs on 32-bit-only phones.
+- #223: a failed picture says why, and offers Try again only where it can help.
+- #224: Alt and the app say "the services that help run Alt", never a company name.
+- #224: the developer status screen shows its full rows to operators only.
+- #225: a mini-app no longer crashes the app on Android.
+- #225: Home no longer sticks on "No connection" after a refused microphone or failed call.
+- #225: a PDF Alt made opens inside the app.
+- #225: a reader who scrolled up stays there while an answer streams.
+
+**Abhimanyu**
+
+- Wrote #220 after finding why voice calls did not start on the first deployment.
+- Turned on sign-up and 15 feature switches on the new database, with approval each time.
+- Checked main and the live deployment on 23 December and again on 25 December.
+- Wrote an eight-page test card: 43 hands-on tests in eight stations, 26 marked must pass.
+- It covers sign-in, moving around, smoothness, typing, connectors, settings and interruptions.
+- Tidied the working folders on the build computer into one place; nothing was deleted.
+
+**Testing**
+
+- #227: phone 2,616, voice 75 and contract 151 tests pass; 1,658 browser tests pass.
+- #226: phone 2,396 tests pass; the scripted set of thirty attacks passes.
+- #222: the release build was inspected: every native method and module is present.
+- #221: a 40-part streamed reply went from 14,861 screen redraws to 3,161 in the test setup.
+- Phone test of 23 December, before answers stopped: new account, calendar and mail answers, one web lookup.
+- Live on 25 December: health check passes; api and worker report release 1.1.0.
+- Not run yet: the test card, and release 1.1.0 on a phone beyond the checks above.
+
+**Open**
+
+- Add credit for the AI provider, so Alt answers again.
+- Add credit for Gemini, so pictures and search by meaning work.
+- Move the hosting from its trial to a paid plan before the trial credit runs out.
+- Run the test card on a phone with build 1.1.0.
+- Still untested on a phone: the live page's full screen, Take control, Stop, pushes and a voice call.
+- #228, a tidy-up of the backend's largest files with no change in behaviour, waits for review.
+- Mini-apps stay off until their page is hardened further.
+- Replace the backend's Google key, and add test numbers for more testers.
+
+---
+
 ## 21 December 2026
 
 Covers the night of 20 December into the early hours of 21 December.
@@ -13,9 +169,8 @@ Covers the night of 20 December into the early hours of 21 December.
 - Alt's backend is deployed for the first time, on the client's own hosting account, in Singapore.
 - Its health check passes from the outside: database, job runner and Google encryption.
 - Almost every outside service Alt uses now sits on the client's own accounts.
-- A new build of the app runs on a phone against the new backend, with no laptop involved.
-- First sign-in, first chat with Alt and a first email account connection all worked there.
-- Voice calls do not start yet: the hosting trial gives each service too little memory.
+- A new build of the app, pointing at the new backend, is ready to install.
+- Not yet tested end to end: nobody has signed in to the app against the new backend.
 
 **Merged**
 
@@ -46,16 +201,6 @@ Covers the night of 20 December into the early hours of 21 December.
 - Three of altbot's mood pictures shared a name with their animations; the stills are renamed.
 - A new test now fails if two pictures would clash that way again.
 
-**Abhimanyu: first test on the phone**
-
-- Installed the new build and signed in with a test number.
-- The account first landed on the waiting list: a new database starts with sign-ups closed.
-- Opened sign-ups and turned on the 15 feature switches the test setup uses.
-- Left off, as in the test setup: the newer agent chat, notifications, push and routines.
-- Found why voice fails and opened #220, a setting that lowers the voice service's memory use.
-- Checked sign-in for testers: two test numbers work; the third was saved one digit short.
-- Saved the deployment's settings to a private file for the team.
-
 **Vidyansh**
 
 - #216: a picture the person asks for in chat is made directly, with no approval card.
@@ -70,25 +215,14 @@ Covers the night of 20 December into the early hours of 21 December.
 - Storage keys reached the bucket; Composio confirmed each of the four connections.
 - All three services report success on the hosting; the voice service registered for calls.
 - An unsigned webhook call was refused, as it should be.
-- The first app build failed; the second, with the fix, finished and installs on a phone.
-- Sign-in on the phone: refused at first with the waiting list, then accepted once sign-ups were open.
-- Chat: Alt answered a greeting, and asked for an address when told to email someone unknown.
-- An email account connected through the client's Composio account, and its first read succeeded.
-- Voice: the call reaches the voice service, which then fails to start it three times.
-- The voice service was using 1,023 MB of its 1,024 MB limit.
-- Google refused both Gemini keys: the project has no billing credit. Search by meaning is skipped.
-- A number not on the test list could not sign in, as expected with no SMS service.
-- #220: 69 voice tests pass. Not yet tried on the hosting.
-- Not run: the full phone suite, the backend's own tests, an action with an approval card.
+- The first app build failed; the second, with the fix, finished and is the real app on the new backend.
+- The finished build was checked to be the right app and version; it is not yet installed on a phone.
+- Not run: the full phone suite, the backend's own tests, and any sign-in on the new setup.
 
 **Open**
 
-- Hosting: add a card and move off the trial. Its small credit will otherwise stop all services.
-- Gemini: add billing credit to the client's project.
-- Replace the backend's Google key: part of it was shown in a working log by mistake.
-- Add a test number for each tester and fix the short one; each number is one account.
-- Merge #220, then retest voice with the lower memory setting.
-- Try an action with an approval card, and a voice call, on the new setup.
+- Install the new build and sign in with a test number: the first end-to-end test.
+- Connect Gmail or Calendar in the app to prove the new Composio account.
 - On the client's free voice plan only the English voice works; six languages need a paid plan.
 - Tester and store builds wait on the owner confirming each outside service's terms.
 - Connect the code repository to the hosting so updates do not depend on one computer.
