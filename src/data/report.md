@@ -4,6 +4,143 @@ What changed each day, in short, for the client. Newest day first.
 
 ---
 
+## 31 December 2026
+
+Covers 30 and 31 December.
+
+**Major updates**
+
+- The redesign has started: a clickable preview of the new Alt runs from sign-in to Home and beyond.
+- The preview has its own link and opens on a phone as a full-screen app; everything in it is sample data.
+- The phone fixes from the test card are merged, with repairs from review (#230, #233).
+- Voice calls are now answered by the same assistant as chat (#234, merged).
+- Google sign-in is written and waits as a draft (#232).
+
+**Abhimanyu: redesign, in the web preview**
+
+- Alt's character, Pixel, was chosen: a soft black-glass shape that shows an expression for each state.
+- Opening animation, then sign-in by phone number or Google, the code page and linking both to one account.
+- Sixteen onboarding steps, including a city map, a picture, connecting apps and notifications.
+- New Home: one card for the thing that needs a yes, with approve, edit and put aside.
+- New Chats, Profile, Personal information, Alt's Memory and settings pages, in light and dark.
+- Example messages from Slack, Google Calendar and Notion, and a view of jobs running in the background.
+- Soft sounds and small vibrations are built in, but were reported as not heard and not felt; not fixed yet.
+
+**Abhimanyu: design file**
+
+- 95 pictures of today's app were set beside their designs, to plan the redesign screen by screen.
+- 37 redesigned screens are in the design file in light and dark, in the order a person meets them.
+
+**Abhimanyu: Google sign-in (#232, draft)**
+
+- Continue with Google signs a person in and makes the account the first time.
+- One page, Link your accounts, offers whichever way to sign in an account is missing.
+- Two existing accounts are never merged silently; the page says so and offers ways on.
+- Google sign-in to the live project was tested in a browser and worked.
+
+**Vidyansh: phone fixes merged (#230, #233)**
+
+- A delivered message is no longer called "not sent".
+- Signing out clears every draft, so the next person never sees one.
+- A chat takes its name only from its own first message.
+- "Check your internet" shows only for a connection fault, not a server one.
+- The mid-screen message box has a new fix in place of the earlier one.
+
+**Vidyansh: voice calls (#234, merged)**
+
+- A spoken request does what the same words do when typed.
+- A meeting is booked directly; an email gets a card and is sent only after a tap.
+- Alt says a short line while it works, when a card waits and when something fails.
+- A request carries on after the caller hangs up.
+
+**Testing**
+
+- Preview: the live link was walked from the opening animation to Home in a browser at phone size, with no errors.
+- A test build made on the laptop was installed on a phone; code sign-in works and Link your accounts appears.
+- Google sign-in: 2,666 phone tests pass; 2 fail, and they failed before this work.
+- Phone fixes: 2,697 of 2,697 phone tests pass.
+- Voice calls: 246 database tests and 294 voice and chat tests pass.
+
+**Open**
+
+- The preview still needs a full check on a real phone.
+- Screens after Home in the preview wait for approval, then go to the design file and the app.
+- Google sign-in: Connect, Add a number and the two "already on Alt" cases are not yet tested on a phone.
+- Voice calls: no real call has been made yet, and the new lines in six languages need a native speaker.
+- The next build must repeat the 29 December checks, plus typing after a text-size change and sending in airplane mode.
+- The large tidy-up of the server's code (#228) waits for review.
+
+---
+
+## 29 December 2026
+
+Covers the night of 28 December and 29 December.
+
+**Major updates**
+
+- The faults from the test card were fixed and each fix was checked on the phone (#230, open).
+- A new fault was found and fixed: the phone's back button stopped working after typing in a chat.
+- One fix is written but not yet tried on a phone: the test-build allowance ran out until 1 January.
+- The brain tests show Alt's answers and web tasks failing for lack of AI credit.
+
+**Abhimanyu: fixes checked on the phone**
+
+- Sign-in with no internet now names the connection instead of "Something went wrong".
+- A wrong-code error no longer pushes the Verify button under the keyboard.
+- Notifications and connector screens: the text scrolls above the buttons and nothing is covered.
+- A long draft no longer hides the last message in a chat.
+- A message that fails offline says "No connection. Your message was not sent." and returns to the box.
+- The tour points at the voice button, Needs you and the tab bar again, and taps behind it are blocked.
+- Home at the largest text size: the line under the greeting fits on one line.
+- Home on a small screen or large display size: nothing sits under the voice button.
+- A new chat takes its name from its first message, so the list is no longer all "New chat".
+- A link can no longer leave a signed-in person on the waiting-list or update screens.
+- The phone's back button keeps working after typing in a chat and leaving it.
+- Wording: "Alt" in place of "AltSelf" on Summaries and in belief lines.
+
+**Must be tested on the next build, whoever makes it**
+
+- Message box: leave a chat with the keyboard open, open a chat; the box must sit at the bottom.
+- Back button after typing, on a second phone and a second keyboard app as well.
+- No keyboard appears by itself on any screen; typing in chat, search and sign-in still works.
+- Home on a small screen and on a large display with large text.
+- Offline wording, chat naming and the two screens a link could trap a person on.
+
+**Faults still open: phone**
+
+- A chat reopened after leaving with the keyboard up shows its message box mid-screen (fix written, not tried).
+- The floating orb still covers a Revoke button on small screens until the page is scrolled.
+- Not yet tested: sign-in and PIN end to end, tour steps 4 to 7, real voice, an iPhone, other phone sizes.
+
+**Faults still open: server (Vidyansh)**
+
+- When the AI provider fails, a message gets no reply and no error.
+- The AI provider and the memory-search provider are both out of credit.
+- Web tasks stop at once with "couldn't work out the next step".
+- Alt's background learning after each message is failing.
+- Alt says it has no tool to read Notion.
+- Alt replied in Hindi to messages written in English.
+- A reminder arrived a minute late with a generic notification title.
+- Activity shows raw draft titles; Devices lists five phones for one account; tracing is off.
+
+**Testing**
+
+- Six test builds were installed and checked on a OnePlus on Android 15.
+- About 60 screens were opened one by one in light and dark mode: no crash.
+- A small phone and a large display with large text were simulated on the same device.
+- Keyboard in a chat, ten open-and-close cycles: 7.7% of frames slow, down from 25%.
+- Memory: a fact told in one chat was recalled correctly in a new chat.
+- A reminder set in chat fired and sent a notification.
+- Phone code checks: typecheck and lint clean; the test files for the changed screens pass.
+
+**Open**
+
+- #230 waits for review and merge.
+- The next test build can be made from 1 January, when the allowance resets.
+- AI credit needs topping up before the brain tests can be run again.
+
+---
+
 ## 28 December 2026
 
 Covers 26 to 28 December.

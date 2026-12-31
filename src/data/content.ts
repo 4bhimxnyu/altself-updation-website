@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '28 December 2026';
+export const lastUpdated = '31 December 2026';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -11,13 +11,48 @@ export const links = {
 export const figures = [
   { value: '4 of 5', label: 'stages built' },
   { value: '4 of 4', label: 'connectors working' },
-  { value: '135', label: 'pull requests merged' },
+  { value: '207', label: 'pull requests merged' },
   { value: '~5,000', label: 'automated test cases' },
   { value: '948', label: 'written manual tests' },
 ];
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '31 Dec',
+    kind: 'design',
+    title: 'The new Alt, as a clickable preview',
+    body: 'The app is being redesigned from the first screen on. A web preview opens on a phone as a full-screen app and runs from the opening animation through sign-in and sixteen onboarding steps to Home, Chats and Profile, in light and dark. Everything in it is sample data. 37 of the screens are in the design file. The screens after Home wait for approval, and nothing from the redesign is in the phone app yet.',
+    state: 'In progress',
+  },
+  {
+    date: '31 Dec',
+    kind: 'backend',
+    title: 'Voice calls are answered by the same assistant as chat',
+    body: 'A spoken request now does what the same words do when typed. A meeting is booked directly; an email gets a card and is sent only after a tap. Alt says a short line while it works and when something fails, and a request carries on after the caller hangs up. Not yet tried on a real call.',
+    state: 'Merged',
+  },
+  {
+    date: '31 Dec',
+    kind: 'app',
+    title: 'Fixes from the phone test are merged',
+    body: 'Clearer wording with no internet, nothing covered by buttons or the keyboard, chats named from their first message, and a back button that keeps working after typing. A review added more repairs, and signing out now clears every draft. The next build must be checked on a phone.',
+    state: 'Merged',
+  },
+  {
+    date: '31 Dec',
+    kind: 'app',
+    title: 'Sign in with Google',
+    body: 'Continue with Google signs a person in and makes the account the first time. One page, Link your accounts, offers whichever way to sign in is missing. Two existing accounts are never merged silently. Linking is not yet tested on a phone.',
+    state: 'Draft',
+  },
+  {
+    date: '29 Dec',
+    kind: 'testing',
+    title: 'Six test builds, each fix checked on a phone',
+    body: 'The faults from the test card were fixed and checked on an Android phone, and about 60 screens were opened in light and dark with no crash. Slow frames when the keyboard opens in a chat fell from 25% to 7.7%. Some server faults are still open, such as a message that gets no reply when the AI provider fails.',
+    state: 'Tested',
+  },
   {
     date: '28 Dec',
     kind: 'testing',
@@ -466,6 +501,8 @@ export const screens = [
 
 // step: 1 drawn in Figma, 2 approved, 3 built in the app, 4 measured on a phone
 export const figmaUpdates = [
+  { name: 'Redesign: sign in, linking and onboarding', note: 'Screens 01 to 27, dark and light', step: 2 },
+  { name: 'Redesign: messages and background jobs', note: 'Screens 28 to 37, dark and light', step: 1 },
   { name: 'Sign in, number and code', note: 'Dark and white, with and without the keyboard', step: 4 },
   { name: 'Opening animation', note: 'The mark and name rise with an eased motion', step: 4 },
   { name: 'Loading screen', note: 'One circle at a time, on every start', step: 3 },
