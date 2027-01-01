@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '1 January 2027';
+export const lastUpdated = '2 January 2027';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,27 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '1 Jan',
+    kind: 'backend',
+    title: 'Release 1.3.0: buying in the browser',
+    body: 'Alt can go through a shop in the browser, with a card at each step that may order. The person types the card, PIN or bank code themselves; Alt types nothing there. The app moves to 1.3.0. Not yet tested with a real order or payment.',
+    state: 'Merged',
+  },
+  {
+    date: '1 Jan',
+    kind: 'backend',
+    title: 'Release 1.2.6: no message sent twice',
+    body: 'Finished jobs are closed when a new release goes out, and no message is sent twice.',
+    state: 'Merged',
+  },
+  {
+    date: '1 Jan',
+    kind: 'backend',
+    title: 'Release 1.2.5: the language follows the newest message',
+    body: 'Old answers in another language no longer decide which language Alt replies in.',
+    state: 'Merged',
+  },
   {
     date: '1 Jan',
     kind: 'backend',
