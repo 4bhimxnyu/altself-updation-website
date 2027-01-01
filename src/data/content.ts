@@ -21,6 +21,13 @@ export const updates = [
   {
     date: '1 Jan',
     kind: 'backend',
+    title: 'Release 1.2.3: Alt answers in the language of the newest message',
+    body: 'Alt now replies in the language the person last wrote in. Earlier it could answer in Hindi to a message written in English.',
+    state: 'Merged',
+  },
+  {
+    date: '1 Jan',
+    kind: 'backend',
     title: 'Release 1.2.2: calls without long silences',
     body: 'Calls no longer go quiet for long stretches, a cab request opens the ride app, and Alt asks for approval less often when none is needed. The phone app moves to version 1.2.0.',
     state: 'Merged',
