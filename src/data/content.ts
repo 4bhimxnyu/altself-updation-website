@@ -1,7 +1,7 @@
 // Everything the site shows lives in this file.
 // To post an update: add an entry at the top of `updates` and change `lastUpdated`.
 
-export const lastUpdated = '31 December 2026';
+export const lastUpdated = '1 January 2027';
 
 export const links = {
   repo: 'https://github.com/reckless-sherixx/AltSelf/tree/agent-stack',
@@ -18,6 +18,27 @@ export const figures = [
 
 // kind: app | backend | design | testing
 export const updates = [
+  {
+    date: '1 Jan',
+    kind: 'backend',
+    title: 'Release 1.2.2: calls without long silences',
+    body: 'Calls no longer go quiet for long stretches, a cab request opens the ride app, and Alt asks for approval less often when none is needed. The phone app moves to version 1.2.0.',
+    state: 'Merged',
+  },
+  {
+    date: '31 Dec',
+    kind: 'backend',
+    title: 'Release 1.2.1: call and look-up fixes, faster replies',
+    body: 'Fixes for calls and look-ups, faster replies, and Alt can cancel a meeting. Google sign-in is included but switched off for now.',
+    state: 'Merged',
+  },
+  {
+    date: '31 Dec',
+    kind: 'backend',
+    title: 'Release 1.2.0: look-ups that start at once, Google Meet',
+    body: 'Look-ups start at once, meetings can use Google Meet, links in the chat can be tapped, and chats cost less to run.',
+    state: 'Merged',
+  },
   {
     date: '31 Dec',
     kind: 'design',
@@ -44,7 +65,7 @@ export const updates = [
     kind: 'app',
     title: 'Sign in with Google',
     body: 'Continue with Google signs a person in and makes the account the first time. One page, Link your accounts, offers whichever way to sign in is missing. Two existing accounts are never merged silently. Linking is not yet tested on a phone.',
-    state: 'Draft',
+    state: 'Merged, switched off',
   },
   {
     date: '29 Dec',
