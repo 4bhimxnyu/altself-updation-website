@@ -21,6 +21,13 @@ export const updates = [
   {
     date: '1 Jan',
     kind: 'backend',
+    title: 'Release 1.2.4: no order without a yes',
+    body: 'A safety fix for web tasks. Where Alt cannot read a shop’s order button, it now waits for the person’s yes before pressing it. Not yet tested with a real order on a real shop.',
+    state: 'Merged',
+  },
+  {
+    date: '1 Jan',
+    kind: 'backend',
     title: 'Release 1.2.3: Alt answers in the language of the newest message',
     body: 'Alt now replies in the language the person last wrote in. Earlier it could answer in Hindi to a message written in English.',
     state: 'Merged',
