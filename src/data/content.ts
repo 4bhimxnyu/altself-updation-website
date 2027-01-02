@@ -19,6 +19,13 @@ export const figures = [
 // kind: app | backend | design | testing
 export const updates = [
   {
+    date: '2 Jan',
+    kind: 'backend',
+    title: 'Release 1.3.1: calls go on while Alt works',
+    body: 'A call carries on while Alt is busy with a task, and the server has enough database connections.',
+    state: 'Merged',
+  },
+  {
     date: '1 Jan',
     kind: 'backend',
     title: 'Release 1.3.0: buying in the browser',
